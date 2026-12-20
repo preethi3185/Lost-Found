@@ -8,7 +8,7 @@ const validate = (req, res, next) => {
   }
 
   return res.status(400).json({
-    status: 'fail',
+    success: false,
     message: 'Validation failed',
     errors: errors.array(),
   });

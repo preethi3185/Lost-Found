@@ -7,13 +7,15 @@ const itemSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      maxlength: 120,
+      minlength: 3,
+      maxlength: 100,
     },
     description: {
       type: String,
       required: true,
       trim: true,
-      maxlength: 2000,
+      minlength: 10,
+      maxlength: 1000,
     },
     category: {
       type: String,
@@ -27,8 +29,15 @@ const itemSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['open', 'claimed', 'returned'],
-      default: 'open',
+      enum: [
+        'active',
+        'resolved',
+        'removed',
+        'open',
+        'claimed',
+        'returned',
+      ],
+      default: 'active',
     },
     location: {
       type: String,
@@ -43,6 +52,15 @@ const itemSchema = new mongoose.Schema(
         validator: (date) => date <= new Date(),
         message: 'Event date cannot be in the future.',
       },
+    },
+    imageUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    isFlagged: {
+      type: Boolean,
+      default: false,
     },
     images: [{ type: String, trim: true }],
     postedBy: {
