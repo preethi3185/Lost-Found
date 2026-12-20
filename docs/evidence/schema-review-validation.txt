@@ -1,0 +1,31 @@
+Schema review validation evidence
+Date: 20 Dec 2026
+Workspace: backend/models/Item.js and backend/models/Claim.js
+
+Post-replacement Item check using eventDate and postedBy with a future eventDate:
+[ 'Event date cannot be in the future.' ]
+
+Post-replacement Claim check using claimedBy and a two-character message:
+[
+  'Path `message` (`hi`, length 2) is shorter than the minimum allowed length (10).'
+]
+
+Post-replacement schema indexes:
+Item:
+[ [ { postedBy: 1 }, {} ], [ { type: 1, category: 1, status: 1, createdAt: -1 }, {} ] ]
+Claim:
+[
+  [ { item: 1 }, {} ],
+  [ { claimedBy: 1 }, {} ],
+  [ { item: 1, claimedBy: 1 }, { unique: true } ]
+]
+
+Assertion-based verification result:
+Schema checks passed: future date rejected, valid item accepted, short claim rejected, valid claim accepted, indexes present.
+
+Mongoose emitted a deprecation warning that validateSync() will be removed in Mongoose 10; it recommends Document.prototype.validate().
+
+Earlier `npm run dev` attempt from the current `lost & Found` path:
+Failed before application startup because Windows split the working path at `&`:
+`'Found\backend\node_modules\.bin\' is not recognized ...`
+Node then could not resolve `C:\Users\Preethi\OneDrive\Desktop\nodemon\bin\nodemon.js`.
